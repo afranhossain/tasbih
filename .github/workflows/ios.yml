@@ -1,4 +1,4 @@
-name: Build iOS app (unsigned IPA)
+﻿name: Build iOS app (unsigned IPA)
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
