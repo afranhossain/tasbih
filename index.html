@@ -240,7 +240,24 @@ function renderCount(){paintBeads();paintCount()}
 
 var actx;
 function tick(){if(!S.opt.snd)return;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();var o=actx.createOscillator(),g=actx.createGain();o.frequency.value=1300;g.gain.value=.04;o.connect(g);g.connect(actx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,actx.currentTime+.05);o.stop(actx.currentTime+.06)}catch(e){}}
-function buzz(p){if(S.opt.vib&&navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
+// Haptics. Android/Chrome: navigator.vibrate. Native iPhone app: UIKit haptics via message handler.
+// iPhone Safari/PWA has no vibrate API; iOS 18+ buzzes when a hidden <input switch> is toggled.
+var hapSw=null;
+function hapKind(p){if(Array.isArray(p))return p.length>=5?'finish':'success';return p>=25?'medium':'light'}
+function hapSwitch(n,gap){
+ if(!hapSw){var l=document.createElement('label');l.setAttribute('aria-hidden','true');l.style.cssText='position:fixed;left:-60px;top:0;width:40px;height:30px;opacity:.01;pointer-events:none;overflow:hidden';
+  var i=document.createElement('input');i.type='checkbox';i.setAttribute('switch','');i.tabIndex=-1;l.appendChild(i);document.body.appendChild(l);hapSw=l}
+ for(var k=0;k<n;k++){(function(d){setTimeout(function(){try{hapSw.click()}catch(e){}},d)})(k*gap)}
+}
+function buzz(p){
+ if(!S.opt.vib)return;
+ var kind=hapKind(p);
+ try{
+  if(window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.haptic){window.webkit.messageHandlers.haptic.postMessage(kind);return}
+  if(navigator.vibrate){navigator.vibrate(p);return}
+  hapSwitch(kind==='light'?1:kind==='medium'?1:kind==='success'?2:3,kind==='finish'?110:70);
+ }catch(e){}
+}
 
 function count(){
  if(locked||S.fin)return;

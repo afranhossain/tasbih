@@ -63,10 +63,44 @@ final class BundleSchemeHandler: NSObject, WKURLSchemeHandler {
     func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
 }
 
+/// Real iPhone haptics for the web page (iOS Safari has no vibrate API).
+final class HapticHandler: NSObject, WKScriptMessageHandler {
+    private let light = UIImpactFeedbackGenerator(style: .light)
+    private let medium = UIImpactFeedbackGenerator(style: .medium)
+    private let heavy = UIImpactFeedbackGenerator(style: .heavy)
+    private let notify = UINotificationFeedbackGenerator()
+
+    func prepare() {
+        light.prepare(); medium.prepare(); heavy.prepare(); notify.prepare()
+    }
+
+    func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard let kind = message.body as? String else { return }
+        switch kind {
+        case "light":
+            light.impactOccurred(); light.prepare()
+        case "medium":
+            medium.impactOccurred(); medium.prepare()
+        case "success":
+            notify.notificationOccurred(.success); notify.prepare()
+        case "finish":
+            notify.notificationOccurred(.success)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) { [heavy] in
+                heavy.impactOccurred()
+            }
+        default:
+            break
+        }
+    }
+}
+
 struct WebContainer: UIViewRepresentable {
     func makeUIView(context: Context) -> WKWebView {
         let config = WKWebViewConfiguration()
         config.setURLSchemeHandler(BundleSchemeHandler(), forURLScheme: "app")
+        let haptics = HapticHandler()
+        haptics.prepare()
+        config.userContentController.add(haptics, name: "haptic")
         config.allowsInlineMediaPlayback = true
         config.mediaTypesRequiringUserActionForPlayback = []
 
