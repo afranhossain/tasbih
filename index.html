@@ -54,6 +54,7 @@ background:radial-gradient(ellipse 90% 40% at 50% 0%,#17564E 0%,rgba(23,86,78,0)
 .ar{direction:rtl;font-family:'Amiri',serif;font-size:clamp(36px,10vw,48px);line-height:1.7;color:var(--gold2)}
 .ar.long{font-size:clamp(24px,6.6vw,31px);line-height:1.95}
 .bn{font-family:'Tiro Bangla',serif;font-size:clamp(25px,7vw,31px);line-height:1.25}
+.d{font-family:'Tiro Bangla',serif}
 .mn{font-size:17px;line-height:1.45;color:var(--sage);margin-top:4px;text-wrap:balance}
 .tap{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%;border:0;background:none;padding:0;border-radius:24px}
 .ringwrap{position:relative;width:var(--rs,min(84vw,40dvh,400px));aspect-ratio:1;flex:none}
@@ -165,6 +166,7 @@ dialog[open] .sheet{animation:up .3s var(--ease)}
 <div class="sheet">
 <h3 id="sheetTitle">সেটিংস</h3>
 <label class="row"><span>কম্পন<small>প্রতি ট্যাপে ফোন হালকা কাঁপবে</small></span><span class="sw"><input type="checkbox" id="optVib"><span></span></span></label>
+<p class="note" id="vibNote" hidden></p>
 <label class="row"><span>শব্দ<small>প্রতি ট্যাপে হালকা টিক</small></span><span class="sw"><input type="checkbox" id="optSnd"><span></span></span></label>
 <label class="row"><span>স্ক্রিন জাগিয়ে রাখুন<small>গণনার সময় স্ক্রিন বন্ধ হবে না</small></span><span class="sw"><input type="checkbox" id="optWake"><span></span></span></label>
 <button class="sheet-btn" id="install" hidden>ফোনে অ্যাপ হিসেবে যোগ করুন</button>
@@ -172,7 +174,6 @@ dialog[open] .sheet{animation:up .3s var(--ease)}
 <button class="sheet-btn" id="share2">বন্ধুদের পাঠান</button>
 <button class="sheet-btn" id="reset">শুরু থেকে শুরু করুন</button>
 <button class="sheet-btn main" id="closeSheet">ঠিক আছে</button>
-<p class="note">কম্পন শুধু অ্যান্ড্রয়েডে চলে। আইফোন এটা সমর্থন করে না।</p>
 </div>
 </dialog>
 
@@ -230,7 +231,7 @@ if(window.ResizeObserver){new ResizeObserver(fitRing).observe(el.tap)}
 window.addEventListener('resize',fitRing);window.addEventListener('orientationchange',function(){setTimeout(fitRing,250)});
 fitRing();
 function paintCount(){var n=STEPS[S.i].n;el.num.textContent=bn(S.c);centerNum();el.den.textContent='/ '+bn(n);el.live.textContent=bn(n)+' এর মধ্যে '+bn(S.c)}
-function paintText(){var st=STEPS[S.i];el.ar.textContent=st.ar;el.ar.className='ar'+(st.long?' long':'');el.bn.textContent=st.bn;el.bn.style.fontSize=st.long?'clamp(19px,5.2vw,24px)':'';el.mn.textContent=st.mn;el.label.textContent='ধাপ '+bn(S.i+1)+'/'+bn(STEPS.length);fitRing();requestAnimationFrame(fitRing)}
+function paintText(){var st=STEPS[S.i];el.ar.textContent=st.ar;el.ar.className='ar'+(st.long?' long':'');el.bn.textContent=st.bn;el.bn.style.fontSize=st.long?'clamp(19px,5.2vw,24px)':'';el.mn.innerHTML=st.mn.replace(/[০-৯]+/g,'<span class="d">$&</span>');el.label.textContent='ধাপ '+bn(S.i+1)+'/'+bn(STEPS.length);fitRing();requestAnimationFrame(fitRing)}
 function paintNav(){el.prev.disabled=S.i===0;el.next.disabled=S.i===LAST}
 function renderStep(anim){
  function go(){paintText();buildRing(STEPS[S.i].n);paintBeads();paintCount();paintStrip();paintNav();el.done.hidden=!S.fin;el.title.classList.remove('out')}
@@ -322,6 +323,15 @@ if(isIOS&&!standalone&&!window.TASBIH_NATIVE){
   document.querySelector('.app').appendChild(ih);
  }
 }
+
+// vibration note: tell the truth for each kind of device
+(function(){
+ var vn=$('vibNote');if(!vn)return;
+ if(window.TASBIH_NATIVE){vn.hidden=true}
+ else if(isIOS){vn.textContent='আইফোনে কম্পন iOS 18 বা নতুন ভার্সনে চলে। এর আগের ভার্সনে চলবে না।';vn.hidden=false}
+ else if(!navigator.vibrate){vn.textContent='এই ডিভাইসে কম্পন সমর্থিত নয়।';vn.hidden=false}
+ else{vn.hidden=true}
+})();
 
 // keep screen on
 var lock=null;
