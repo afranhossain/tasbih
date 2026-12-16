@@ -41,9 +41,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold2);outline-
 background:radial-gradient(ellipse 90% 40% at 50% 0%,#17564E 0%,rgba(23,86,78,0) 100%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='none' stroke='%23D6B25E' stroke-opacity='.09' stroke-width='1.2'%3E%3Crect x='30' y='30' width='60' height='60'/%3E%3Crect x='30' y='30' width='60' height='60' transform='rotate(45 60 60)'/%3E%3Cpath d='M0 0L30 30M120 0L90 30M0 120L30 90M120 120L90 90M102.4 60H120M0 60H17.6M60 102.4V120M60 0V17.6'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0C2F2C,#061A18)}
 .top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
 .lbl{font:400 20px/1.2 'Tiro Bangla',serif;color:var(--sage)}
-.icon-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(214,178,94,.35);background:rgba(11,44,42,.6);display:grid;place-items:center;transition:transform .12s var(--ease),background .12s}
+.icon-btn{position:relative;flex:none;width:48px;height:48px;padding:0;border-radius:50%;border:1px solid rgba(214,178,94,.35);background:rgba(11,44,42,.6);display:block;line-height:0;transition:transform .12s var(--ease),background .12s}
 .icon-btn:active,.pill:active,.sheet-btn:active{transform:scale(.96)}
-.icon-btn svg{width:24px;height:24px}
+.icon-btn svg{position:absolute;left:50%;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;display:block}
 .strip{display:flex;justify-content:center;align-items:center;gap:9px;height:22px;margin-top:4px}
 .strip i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(214,178,94,.55);transition:all .25s var(--ease)}
 .strip i.g{margin-left:12px}
