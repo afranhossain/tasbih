@@ -1,0 +1,53 @@
+name: Build iOS app (unsigned IPA)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "ios/**"
+      - "index.html"
+      - "fonts.css"
+      - "fonts/**"
+      - "icons/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the web app into the iOS bundle folder
+        run: |
+          mkdir -p ios/Web
+          cp index.html fonts.css ios/Web/
+          cp -R fonts icons ios/Web/
+
+      - name: Install XcodeGen and generate the Xcode project
+        run: |
+          brew install xcodegen
+          cd ios && xcodegen generate
+
+      - name: Build (no code signing)
+        run: |
+          xcodebuild \
+            -project ios/Tasbih.xcodeproj \
+            -scheme Tasbih \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Tasbih.app Payload/
+          zip -qr Tasbih-unsigned.ipa Payload
+          ls -la Tasbih-unsigned.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Tasbih-unsigned-ipa
+          path: Tasbih-unsigned.ipa
+          retention-days: 14
