@@ -14,6 +14,19 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-startup-image" href="splash/splash-1290x2796.png" media="(device-width:430px) and (device-height:932px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1320x2868.png" media="(device-width:440px) and (device-height:956px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1206x2622.png" media="(device-width:402px) and (device-height:874px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1179x2556.png" media="(device-width:393px) and (device-height:852px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1284x2778.png" media="(device-width:428px) and (device-height:926px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1170x2532.png" media="(device-width:390px) and (device-height:844px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1125x2436.png" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1242x2688.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-828x1792.png" media="(device-width:414px) and (device-height:896px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-1242x2208.png" media="(device-width:414px) and (device-height:736px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-750x1334.png" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
+<link rel="apple-touch-startup-image" href="splash/splash-640x1136.png" media="(device-width:320px) and (device-height:568px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)">
 <!--FONTS-->
 <link rel="stylesheet" href="fonts.css">
 <!--/FONTS-->
@@ -36,14 +49,15 @@ background:radial-gradient(ellipse 90% 40% at 50% 0%,#17564E 0%,rgba(23,86,78,0)
 .strip i.g{margin-left:12px}
 .strip i.d{background:var(--gold);border-color:var(--gold)}
 .strip i.c{width:16px;height:16px;border-color:var(--ivory);box-shadow:0 0 0 3px rgba(244,235,211,.18)}
-.title{text-align:center;padding:14px 4px 4px;min-height:164px;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:opacity .2s,transform .25s var(--ease)}
+.title{flex:none;text-align:center;padding:14px 4px 4px;min-height:164px;display:flex;flex-direction:column;justify-content:center;gap:2px;transition:opacity .2s,transform .25s var(--ease)}
 .title.out{opacity:0;transform:translateY(8px)}
 .ar{direction:rtl;font-family:'Amiri',serif;font-size:clamp(36px,10vw,48px);line-height:1.7;color:var(--gold2)}
 .ar.long{font-size:clamp(24px,6.6vw,31px);line-height:1.95}
 .bn{font-family:'Tiro Bangla',serif;font-size:clamp(25px,7vw,31px);line-height:1.25}
 .mn{font-size:17px;line-height:1.45;color:var(--sage);margin-top:4px;text-wrap:balance}
-.tap{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;border:0;background:none;padding:0;border-radius:24px}
-.ringwrap{position:relative;width:min(84vw,48dvh,400px);aspect-ratio:1}
+.tap{flex:1 1 0;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;width:100%;border:0;background:none;padding:0;border-radius:24px}
+.ringwrap{position:relative;width:var(--rs,min(84vw,40dvh,400px));aspect-ratio:1;flex:none}
+@media (max-height:700px){.title{min-height:0;padding-top:8px}.ar{font-size:clamp(30px,9vw,40px);line-height:1.6}.ar.long{font-size:clamp(22px,6vw,27px);line-height:1.8}.bn{font-size:clamp(22px,6.4vw,27px)}.mn{font-size:15px;margin-top:2px}.hint{font-size:16px;min-height:22px}.pill{min-height:48px}}
 .ringwrap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .b{fill:#0B2C2A;stroke:var(--gold);stroke-width:1.6;transition:fill .12s,stroke .12s}
 .b.on{fill:var(--gold);stroke:var(--gold)}
@@ -52,7 +66,7 @@ background:radial-gradient(ellipse 90% 40% at 50% 0%,#17564E 0%,rgba(23,86,78,0)
 .ringwrap.pulse svg{animation:glow .6s var(--ease)}
 @keyframes glow{0%{filter:drop-shadow(0 0 0 rgba(232,200,120,0))}35%{filter:drop-shadow(0 0 16px rgba(232,200,120,.85))}100%{filter:drop-shadow(0 0 0 rgba(232,200,120,0))}}
 .center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.num{grid-area:1/1;font-family:'Tiro Bangla',serif;font-size:clamp(64px,21vw,110px);line-height:1;text-align:center;width:100%;transition:transform .1s var(--ease)}
+.num{grid-area:1/1;font-family:'Tiro Bangla',serif;font-size:clamp(44px,calc(var(--rs,260px)*.27),110px);line-height:1;text-align:center;width:100%;transition:transform .1s var(--ease)}
 .num.bump{transform:scale(1.07)}
 .den{grid-area:1/1;align-self:end;margin-bottom:21%;font-size:clamp(20px,5.4vw,26px);line-height:1;color:var(--sage);font-family:'Tiro Bangla',serif}
 .hint{min-height:26px;font-size:18px;color:var(--gold2);transition:opacity .3s}
@@ -89,8 +103,24 @@ dialog[open] .sheet{animation:up .3s var(--ease)}
 .sw input:focus-visible+span{outline:3px solid var(--gold2);outline-offset:3px}
 .sheet .sheet-btn{margin-top:8px}
 .note{font-size:15px;color:var(--sage);line-height:1.5;margin:6px 0 0}
+@media (orientation:landscape) and (max-height:520px){
+.app{max-width:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:16px;padding:max(8px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.top{grid-column:1/3;grid-row:1;min-height:44px}.icon-btn{width:44px;height:44px}
+.strip{grid-column:1/3;grid-row:2;margin-top:0}
+.title{grid-column:1;grid-row:3;align-self:center;min-height:0;padding:0 4px}
+.tap{grid-column:2;grid-row:3;min-height:0}
+.bar{grid-column:1/3;grid-row:4;width:100%;max-width:560px;margin:0 auto;padding-top:4px}
+.pill{min-height:44px}
+.ar{font-size:clamp(28px,7vh,38px);line-height:1.5}.ar.long{font-size:clamp(20px,5.4vh,26px);line-height:1.7}
+.bn{font-size:clamp(20px,5.6vh,26px)}.mn{font-size:14px}
+.hint{font-size:15px;min-height:20px}
+.done{padding:12px 30px;gap:8px}.done svg{width:min(26vh,120px)}.done h2{font-size:28px}.done .col{flex-direction:row;max-width:none;margin-top:6px}.done p{font-size:17px}
+}
+.ioshint{position:absolute;left:12px;right:12px;bottom:max(76px,calc(env(safe-area-inset-bottom) + 70px));z-index:4;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;background:rgba(6,26,24,.96);border:1px solid rgba(214,178,94,.5);font-size:15px;line-height:1.45;color:var(--ivory);box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.ioshint span{flex:1}.ioshint b{color:var(--gold2);font-weight:500}.ioshint svg{vertical-align:-3px}
+.ioshint button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(214,178,94,.35);background:none;font-size:15px}
+@media (orientation:landscape) and (max-height:520px){.ioshint{bottom:60px;left:20%;right:20%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-height:640px){.title{min-height:120px}.ar{font-size:32px}.ringwrap{width:min(70vw,42dvh)}}
 </style>
 </head>
 <body>
@@ -190,8 +220,17 @@ function centerNum(){
  el.num.style.translate=(-dx).toFixed(1)+'px '+(-dy).toFixed(1)+'px';
 }
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){centerNum()});
+function fitRing(){
+ var w=el.tap.clientWidth,h=el.tap.clientHeight;if(!w||!h)return;
+ var gap=20,hintH=el.hint.offsetHeight||24;
+ var s=Math.floor(Math.max(120,Math.min(w*.84,h-hintH-gap-30,400)));
+ if(document.documentElement.style.getPropertyValue('--rs')!==s+'px'){document.documentElement.style.setProperty('--rs',s+'px');centerNum()}
+}
+if(window.ResizeObserver){new ResizeObserver(fitRing).observe(el.tap)}
+window.addEventListener('resize',fitRing);window.addEventListener('orientationchange',function(){setTimeout(fitRing,250)});
+fitRing();
 function paintCount(){var n=STEPS[S.i].n;el.num.textContent=bn(S.c);centerNum();el.den.textContent='/ '+bn(n);el.live.textContent=bn(n)+' এর মধ্যে '+bn(S.c)}
-function paintText(){var st=STEPS[S.i];el.ar.textContent=st.ar;el.ar.className='ar'+(st.long?' long':'');el.bn.textContent=st.bn;el.bn.style.fontSize=st.long?'clamp(19px,5.2vw,24px)':'';el.mn.textContent=st.mn;el.label.textContent='ধাপ '+bn(S.i+1)+'/'+bn(STEPS.length)}
+function paintText(){var st=STEPS[S.i];el.ar.textContent=st.ar;el.ar.className='ar'+(st.long?' long':'');el.bn.textContent=st.bn;el.bn.style.fontSize=st.long?'clamp(19px,5.2vw,24px)':'';el.mn.textContent=st.mn;el.label.textContent='ধাপ '+bn(S.i+1)+'/'+bn(STEPS.length);fitRing();requestAnimationFrame(fitRing)}
 function paintNav(){el.prev.disabled=S.i===0;el.next.disabled=S.i===LAST}
 function renderStep(anim){
  function go(){paintText();buildRing(STEPS[S.i].n);paintBeads();paintCount();paintStrip();paintNav();el.done.hidden=!S.fin;el.title.classList.remove('out')}
@@ -244,7 +283,7 @@ var armed=false;
 $('reset').addEventListener('click',function(){if(!armed){armed=true;this.textContent='আবার চাপুন, নিশ্চিত?';var b=this;setTimeout(function(){armed=false;b.textContent='শুরু থেকে শুরু করুন'},3000)}else{armed=false;el.sheet.close();restart()}});
 
 // share
-function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:location.href.split('#')[0]};
+function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')};
  if(navigator.share)navigator.share(d).catch(function(){});
  else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){alert('লিংক কপি হয়েছে')},function(){})}}
 $('share1').addEventListener('click',share);$('share2').addEventListener('click',share);
@@ -255,7 +294,17 @@ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();def
 $('install').addEventListener('click',function(){if(deferred){deferred.prompt();deferred=null;this.hidden=true}});
 window.addEventListener('appinstalled',function(){$('install').hidden=true});
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosNote').hidden=false;
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(isIOS&&!standalone){
+ $('iosNote').hidden=false;
+ var seenHint=false;try{seenHint=localStorage.getItem('tasbih.hint')==='1'}catch(e){}
+ if(!seenHint){
+  var ih=document.createElement('div');ih.className='ioshint';ih.setAttribute('role','note');
+  ih.innerHTML='<span>অ্যাপ হিসেবে রাখতে: নিচের <b>শেয়ার</b> <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#E8C878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></svg> চেপে <b>Add to Home Screen</b> বেছে নিন।</span><button type="button" aria-label="বন্ধ করুন">✕</button>';
+  ih.querySelector('button').addEventListener('click',function(){ih.remove();try{localStorage.setItem('tasbih.hint','1')}catch(e){}});
+  document.querySelector('.app').appendChild(ih);
+ }
+}
 
 // keep screen on
 var lock=null;
@@ -275,7 +324,7 @@ document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+',
 if('serviceWorker' in navigator){var had=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(had&&!rl){rl=true;location.reload()}})}
 buildStrip();renderStep(false);
 if(S.seen)el.hint.classList.add('hide');
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').then(function(reg){document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')reg.update().catch(function(){})})}).catch(function(){})})}
 })();
 </script>
 </body>
