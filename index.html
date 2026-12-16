@@ -283,7 +283,7 @@ var armed=false;
 $('reset').addEventListener('click',function(){if(!armed){armed=true;this.textContent='আবার চাপুন, নিশ্চিত?';var b=this;setTimeout(function(){armed=false;b.textContent='শুরু থেকে শুরু করুন'},3000)}else{armed=false;el.sheet.close();restart()}});
 
 // share
-function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')};
+function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:window.TASBIH_SHARE_URL||location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')};
  if(navigator.share)navigator.share(d).catch(function(){});
  else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){alert('লিংক কপি হয়েছে')},function(){})}}
 $('share1').addEventListener('click',share);$('share2').addEventListener('click',share);
@@ -295,7 +295,7 @@ $('install').addEventListener('click',function(){if(deferred){deferred.prompt();
 window.addEventListener('appinstalled',function(){$('install').hidden=true});
 var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(isIOS&&!standalone){
+if(isIOS&&!standalone&&!window.TASBIH_NATIVE){
  $('iosNote').hidden=false;
  var seenHint=false;try{seenHint=localStorage.getItem('tasbih.hint')==='1'}catch(e){}
  if(!seenHint){
