@@ -301,7 +301,8 @@ var armed=false;
 $('reset').addEventListener('click',function(){if(!armed){armed=true;this.textContent='আবার চাপুন, নিশ্চিত?';var b=this;setTimeout(function(){armed=false;b.textContent='শুরু থেকে শুরু করুন'},3000)}else{armed=false;el.sheet.close();restart()}});
 
 // share
-function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:window.TASBIH_SHARE_URL||location.href.split('#')[0].split('?')[0].replace(/index\.html$/,'')};
+function share(){var d={title:'নামাজের পর তাসবীহ',text:'নামাজের পরের তাসবীহ, ট্যাপ করে গুনুন।',url:window.TASBIH_SHARE_URL||(window.TasbihAndroid?'https://tasbih-pages.pages.dev':location.href).split('#')[0].split('?')[0].replace(/index\.html$/,'')};
+ if(window.TasbihAndroid){try{window.TasbihAndroid.share(d.title,d.text,d.url)}catch(e){}return}
  if(navigator.share)navigator.share(d).catch(function(){});
  else if(navigator.clipboard){navigator.clipboard.writeText(d.url).then(function(){alert('লিংক কপি হয়েছে')},function(){})}}
 $('share1').addEventListener('click',share);$('share2').addEventListener('click',share);
